@@ -1,8 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
 import { gsap, useReducedMotion } from '../lib/motion';
-import { TODO } from '../content';
-import { Frame, Placeholder } from './Media';
+import { Frame } from './Media';
 import Label from './Label';
 import projectMedia from './projectMedia';
 
@@ -29,8 +28,13 @@ export default function ProjectScreen({ project, closing, onClose, onClosed }) {
   const spaceRef = useRef(null);
   const trackRef = useRef(null);
   const coverText = useRef(null);
-  const media = projectMedia(project);
-  const cover = media.find((item) => item.type === 'image') ?? media[0];
+  const { cover, video, gallery } = projectMedia(project);
+  const { links } = project;
+  const buttons = [
+    ['github', 'View code'],
+    ['demo', 'Watch demo'],
+    ['live', 'Live site'],
+  ].filter(([key]) => links[key]);
 
   // slide in from the right, and back out before unmounting
   useLayoutEffect(() => {
@@ -102,10 +106,15 @@ export default function ProjectScreen({ project, closing, onClose, onClosed }) {
     if (horizontal && panel && e.target !== scrollRef.current) scrollRef.current.scrollTop = panel.offsetLeft;
   };
 
+  // text is one paragraph, or a list of points
   const section = (title, text) => (
     <section className="panel panel-text">
       <h2>{title}</h2>
-      <p className="text-base md:text-lg leading-relaxed opacity-90 whitespace-pre-line">{text}</p>
+      {Array.isArray(text) ? (
+        <ul className="panel-list">{text.map((point) => <li key={point}>{point}</li>)}</ul>
+      ) : (
+        <p className="text-base leading-relaxed opacity-90">{text}</p>
+      )}
     </section>
   );
 
@@ -126,17 +135,20 @@ export default function ProjectScreen({ project, closing, onClose, onClosed }) {
 
               <section className="panel panel-intro">
                 <div ref={coverText} className={`flex flex-col justify-between gap-10 ${horizontal ? 'h-full min-h-0 p-10' : 'mb-10'}`}>
-                  <Label>Projects</Label>
+                  <Label>{project.tag}</Label>
                   <div>
-                    <h1 className="font-display uppercase leading-[0.95] text-6xl lg:text-[7vw]">{project.title}</h1>
-                    <p className="mt-5 max-w-md text-base md:text-lg">{project.summary}</p>
+                    <h1 className="font-display uppercase leading-[1.05] text-[min(11vw,4.5rem)] lg:text-[min(6vw,5.5rem)]">{project.title}</h1>
+                    <p className="mt-5 max-w-md text-base md:text-lg leading-snug">{project.tagline}</p>
+                    {project.video && links.demo && (
+                      <a className="pill mt-6" href={links.demo} target="_blank" rel="noopener noreferrer">Watch full demo ↗</a>
+                    )}
                     <p className="mt-8 flex items-center gap-4 text-xs font-bold uppercase tracking-widest">
                       <span className="w-8 h-px bg-current" />Scroll to explore
                     </p>
                   </div>
                 </div>
                 <div className={`relative z-10 flex items-center justify-center bg-red ${horizontal ? 'h-full p-10' : 'rounded-lg p-4'}`}>
-                  <Frame item={cover} />
+                  <Frame item={video ?? cover} />
                 </div>
               </section>
 
@@ -145,37 +157,33 @@ export default function ProjectScreen({ project, closing, onClose, onClosed }) {
               {section('Tech', project.tech)}
               {section('Results', project.results)}
 
-              <section className="panel panel-video">
-                <h2>Demo video</h2>
-                {project.video
-                  ? <div className="flex justify-center"><Frame item={media[0]} controls autoPlay /></div>
-                  : <Placeholder className="aspect-video w-full max-h-[60vh]" label="Demo video" />}
+              <section className="panel panel-status">
+                <h2>Status</h2>
+                <p className="text-sm leading-relaxed opacity-80">{project.status}</p>
               </section>
 
               <section className="panel panel-gallery space-y-4" aria-label="Gallery">
                 <h2 className="self-stretch flex-none flex flex-col justify-center !border-0">Gallery</h2>
-                {project.images.length
-                  ? media.filter((item) => item.type === 'image').map((item) => (
-                    <figure key={item.src} className="flex flex-col items-center gap-3 flex-none">
-                      <Frame item={item} />
-                      <figcaption className="text-sm opacity-80">{item.caption}</figcaption>
-                    </figure>
-                  ))
-                  : <Placeholder className="h-72 w-full" label="Gallery" />}
+                {gallery.map((item) => (
+                  <figure key={`${item.type}${item.src}`} className="flex flex-col items-center gap-3 flex-none">
+                    <Frame item={item} zoom />
+                    <figcaption className="text-sm opacity-80">{item.caption}</figcaption>
+                  </figure>
+                ))}
               </section>
 
-              <section className="panel panel-text">
-                <h2>Links</h2>
-                {project.links.length ? (
+              {buttons.length > 0 && (
+                <section className="panel panel-text panel-links">
+                  <h2>Links</h2>
                   <ul className="flex flex-wrap gap-3">
-                    {project.links.map((link) => (
-                      <li key={link.href}>
-                        <a className="pill" href={link.href} target="_blank" rel="noopener noreferrer">{link.label} ↗</a>
+                    {buttons.map(([key, label]) => (
+                      <li key={key}>
+                        <a className="pill" href={links[key]} target="_blank" rel="noopener noreferrer">{label} ↗</a>
                       </li>
                     ))}
                   </ul>
-                ) : <p className="opacity-90">{TODO}</p>}
-              </section>
+                </section>
+              )}
 
             </div>
           </div>

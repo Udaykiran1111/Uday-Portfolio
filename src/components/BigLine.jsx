@@ -24,12 +24,14 @@ export default function BigLine() {
   };
 
   return (
-    <Scene className="dark-grid" enter="left" mode="push" lead="#050a1f" hold={travel} onFrame={onFrame} aria-label={bigLine.text}>
+    <Scene className="dark-grid" enter="left" mode="push" lead="#050a1f" hold={travel} onFrame={onFrame} aria-label={bigLine.lines.join(' ')}>
       <div className="bigline-stage">
         <div ref={picture} className="bigline-picture">
           <Frame item={{ type: 'image', src: bigLine.image, alt: '' }} />
         </div>
-        <p ref={text} aria-hidden="true" className={reduced ? 'relative font-display uppercase text-6xl w-full text-center' : 'bigline-text'}>{bigLine.text}</p>
+        <p ref={text} aria-hidden="true" className={reduced ? 'relative font-display uppercase text-[min(9vw,4rem)] w-full text-center' : 'bigline-text'}>
+          {bigLine.lines.map((line) => <span key={line} className="block">{line}</span>)}
+        </p>
       </div>
     </Scene>
   );

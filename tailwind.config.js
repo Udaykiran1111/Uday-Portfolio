@@ -15,9 +15,11 @@ export default {
         paper: '#F2F2F2',
       },
       fontFamily: {
-        heading: ['"Bebas Neue"', 'sans-serif'],
-        body: ['"Inter"', 'sans-serif'],
-        display: ['Antonio', '"Bebas Neue"', 'sans-serif'],
+        // one font for everything, defined as --font-main in src/index.css
+        sans: ['var(--font-main)'],
+        heading: ['var(--font-main)'],
+        body: ['var(--font-main)'],
+        display: ['var(--font-main)'],
       },
     },
   },

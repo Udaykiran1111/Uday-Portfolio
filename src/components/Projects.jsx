@@ -39,7 +39,7 @@ function Chapter({ project, index, total, onOpen }) {
   const reduced = useReducedMotion();
   const viewport = useViewport();
   const [active, setActive] = useState(0);
-  const media = projectMedia(project);
+  const media = projectMedia(project).chapter;
   const count = media.length;
   // chapters take turns: up over the last one, then in from the right
   const sideways = index % 2 === 1;
@@ -102,7 +102,8 @@ function Chapter({ project, index, total, onOpen }) {
   const heading = (
     <>
       <Label className="w-56 md:w-80">{`Project ${pad(index + 1)} / ${pad(total)}`}</Label>
-      <h2 className="font-display uppercase text-5xl md:text-[min(4.5rem,9vh)] leading-none mt-3">{project.title}</h2>
+      <h2 className="font-display uppercase text-[min(9.5vw,4.25rem)] md:text-[min(4.25rem,8vh)] leading-[1.05] mt-3">{project.title}</h2>
+      <p className="mt-4 w-[min(78vw,21rem)] text-sm md:text-base leading-snug opacity-90">{project.tagline}</p>
     </>
   );
   const button = (
@@ -127,7 +128,7 @@ function Chapter({ project, index, total, onOpen }) {
         <article id={anchor} className="px-6 md:px-14 py-24">
           {heading}
           <div className="my-10 grid gap-6 md:grid-cols-2 items-center justify-items-center">
-            {media.map((item) => <Frame key={`${item.type}${item.src}`} item={item} controls={item.type === 'video'} />)}
+            {media.map((item) => <Frame key={`${item.type}${item.src}`} item={item} />)}
           </div>
           {button}
         </article>
@@ -136,9 +137,9 @@ function Chapter({ project, index, total, onOpen }) {
           <span className="chapter-word" aria-hidden="true">{project.title}</span>
           <div className="absolute left-6 md:left-14 top-20 z-10">{heading}</div>
 
-          {media.map((item, i) => (
+          {media.map((item) => (
             <div key={`${item.type}${item.src}`} className="chapter-item">
-              <Frame item={item} autoPlay={item.type === 'video' && active === i} onClick={() => onOpen(project.slug)} />
+              <Frame item={item} onClick={() => onOpen(project.slug)} />
             </div>
           ))}
 

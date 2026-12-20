@@ -12,6 +12,26 @@ export function MenuIcon() {
   );
 }
 
+// The two notched tabs: logo on the left, chapters and menu on the right.
+// One header for every section, including the opening screen.
+export function HeaderTabs({ onTop, setPanel }) {
+  return (
+    <>
+      <button type="button" className="tab tab-left" onClick={onTop} aria-label="Back to top">
+        <span className="font-display text-3xl leading-none">{site.initials}<span className="text-red">.</span></span>
+      </button>
+      <div className="tab tab-right">
+        <button type="button" className="text-xs font-bold uppercase tracking-widest" onClick={() => setPanel('chapters')}>
+          Chapters ▾
+        </button>
+        <button type="button" onClick={() => setPanel('menu')} aria-label="Open menu">
+          <MenuIcon />
+        </button>
+      </div>
+    </>
+  );
+}
+
 // Fixed bar (after the opening screen), the chapter drawer and the full menu.
 export default function Header({ panel, setPanel }) {
   const [pastOpening, setPastOpening] = useState(false);
@@ -41,17 +61,7 @@ export default function Header({ panel, setPanel }) {
   return (
     <>
       <header className={`site-header ${pastOpening ? 'is-visible' : ''}`} inert={!pastOpening}>
-        <button type="button" className="tab tab-left" onClick={() => go('top')} aria-label="Back to top">
-          <span className="font-display text-3xl leading-none">{site.initials}<span className="text-red">.</span></span>
-        </button>
-        <div className="tab tab-right">
-          <button type="button" className="text-xs font-bold uppercase tracking-widest" onClick={() => setPanel('chapters')}>
-            Chapters ▾
-          </button>
-          <button type="button" onClick={() => setPanel('menu')} aria-label="Open menu">
-            <MenuIcon />
-          </button>
-        </div>
+        <HeaderTabs onTop={() => go('top')} setPanel={setPanel} />
       </header>
 
       <div className={`scrim ${panel === 'chapters' ? 'is-open' : ''}`} onClick={() => setPanel(null)} />

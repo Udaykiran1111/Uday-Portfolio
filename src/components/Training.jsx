@@ -8,7 +8,7 @@ export default function Training() {
       <div className="max-w-[1400px] mx-auto">
         <Label>Training</Label>
         <div className="mt-8 grid gap-8 lg:grid-cols-[2fr_1fr] items-end">
-          <Title as="h2" className="text-5xl md:text-[min(4.5rem,9vh)] leading-none" lines={[[training.title]]} />
+          <Title as="h2" className="text-[min(8.5vw,4rem)] md:text-[min(4rem,8vh)] leading-[1.05]" lines={[[training.title]]} />
           <p className="text-xl">
             {training.org}
             <span className="block mt-2 text-xs font-bold uppercase tracking-widest text-red">{training.dates}</span>
@@ -18,7 +18,7 @@ export default function Training() {
           {training.points.map((point, i) => (
             <li key={point} data-lag={60 + i * 90} className="step">
               <div className="navy-card min-h-[min(18rem,32vh)]">
-                <span className="font-display text-7xl leading-none">{String(i + 1).padStart(2, '0')}</span>
+                <span className="font-display text-5xl leading-none">{String(i + 1).padStart(2, '0')}</span>
                 <p className="mt-auto pt-6 leading-relaxed">{point}</p>
               </div>
             </li>

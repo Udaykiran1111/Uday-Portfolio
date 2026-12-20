@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { photos, site } from '../content';
 import { gsap, prefersReduced, scrollToId } from '../lib/motion';
-import { MenuIcon } from './Header';
+import { HeaderTabs } from './Header';
 import Scene from './Scene';
 
 const Hero = ({ onOpenChapters, onOpenMenu, skipIntro }) => {
@@ -119,7 +119,7 @@ const Hero = ({ onOpenChapters, onOpenMenu, skipIntro }) => {
         {/* --- OPENING: navy screen with the logo, and a red edge behind it --- */}
         <div ref={edgeRef} className="fixed inset-0 z-[200] bg-[#E32219] pointer-events-none" />
         <div ref={introRef} className="fixed inset-0 z-[201] flex items-center justify-center bg-[#050a1f] pointer-events-none">
-          <div ref={logoRef} className="flex overflow-hidden font-heading text-8xl md:text-[150px] leading-none text-white tracking-widest">
+          <div ref={logoRef} className="flex overflow-hidden font-heading text-7xl md:text-[130px] leading-none text-white tracking-widest">
             {[...site.initials].map((letter) => <span key={letter} className="inline-block">{letter}</span>)}
             <span className="inline-block text-[#E32219]">.</span>
           </div>
@@ -128,44 +128,21 @@ const Hero = ({ onOpenChapters, onOpenMenu, skipIntro }) => {
         {/* --- MAIN HERO SECTION --- */}
         <section ref={bgRef} className="relative w-full h-screen bg-[#F7F7F7] overflow-hidden flex items-center justify-center">
 
-          {/* Top Right Navigation */}
-          <div ref={navRef} className="absolute top-8 w-full px-8 md:px-12 flex justify-between items-center z-50">
-            <button type="button" onClick={() => scrollToId('top')} className="font-heading text-4xl font-bold tracking-widest text-[#111111]" aria-label="Back to top">
-              {site.initials}<span className="text-[#E32219]">.</span>
-            </button>
-
-            <div className="flex items-center gap-12">
-              <button
-                type="button"
-                onClick={onOpenChapters}
-                className="hidden md:flex items-center gap-2 font-heading text-2xl tracking-widest text-[#111111] uppercase hover:text-[#E32219] transition-colors"
-              >
-                Chapters <span className="text-sm">▼</span>
-              </button>
-
-              <a
-                href={site.resume.href}
-                download
-                className="px-8 py-3 font-heading text-xl tracking-widest text-[#F7F7F7] bg-[#111111] hover:bg-[#E32219] transition-colors duration-300 uppercase"
-              >
-                {site.resume.label}
-              </a>
-              <button type="button" onClick={onOpenMenu} aria-label="Open menu" className="md:hidden -ml-8 text-[#111111]">
-                <MenuIcon />
-              </button>
-            </div>
+          {/* Same header as every other section */}
+          <div ref={navRef} className="absolute inset-x-0 top-0 z-50 flex justify-between">
+            <HeaderTabs onTop={() => scrollToId('top')} setPanel={(panel) => (panel === 'menu' ? onOpenMenu() : onOpenChapters())} />
           </div>
 
           {/* The Giant Text Layers */}
           <div ref={textWrapperRef} className="absolute z-10 w-full h-full flex justify-center items-center pointer-events-none">
           <div ref={nameRef} className="relative flex justify-center items-center">
             {/* THE FIX: Increased text size up to 23vw / 20vw to make the layout a little bit bigger, exactly as requested */}
-            <h1 ref={baseTextRef} className="text-[23vw] md:text-[20vw] font-bold leading-none tracking-tight whitespace-nowrap px-4 py-2" style={{ fontFamily: '"F1 Torque", "Impact", "Bebas Neue", sans-serif', textTransform: 'uppercase' }}>
-              UDAY KIRAN
+            <h1 ref={baseTextRef} className="hero-name">
+              UDAY<br className="md:hidden" /> KIRAN
             </h1>
             {/* Highlight Sweeping Layer */}
-            <h1 ref={highlightLayerRef} className="absolute left-0 top-0 w-full h-full text-[23vw] md:text-[20vw] font-bold leading-none tracking-tight whitespace-nowrap px-4 py-2" style={{ clipPath: 'inset(0% 100% 0% 0%)', fontFamily: '"F1 Torque", "Impact", "Bebas Neue", sans-serif', textTransform: 'uppercase' }}>
-              UDAY KIRAN
+            <h1 ref={highlightLayerRef} className="hero-name absolute left-0 top-0 w-full h-full" style={{ clipPath: 'inset(0% 100% 0% 0%)' }} aria-hidden="true">
+              UDAY<br className="md:hidden" /> KIRAN
             </h1>
           </div>
           </div>
@@ -181,7 +158,7 @@ const Hero = ({ onOpenChapters, onOpenMenu, skipIntro }) => {
 
           {/* Scroll Down Indicator */}
           <div className="absolute bottom-6 z-30 flex flex-col items-center drop-shadow-md">
-            <span className="text-sm font-body tracking-widest text-[#111111] md:text-white mb-3 uppercase font-bold">Scroll to Explore</span>
+            <span className="text-xs font-body tracking-[0.2em] text-[#111111] md:text-white mb-3 uppercase font-bold">Scroll to Explore</span>
             <div className="w-px h-16 bg-[#E32219] animate-bounce"></div>
           </div>
 

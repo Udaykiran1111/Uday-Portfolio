@@ -25,7 +25,7 @@ export default function Certificates() {
       <div ref={ref} className="cert-wrap flex-1 flex flex-col justify-center py-16">
         <div className="px-6 md:px-14 text-center">
           <Label className="max-w-[1400px] mx-auto justify-center">Credentials</Label>
-          <Title className="mt-6 text-6xl md:text-7xl leading-none" lines={[['Certificates']]} />
+          <Title className="mt-6 text-[min(8vw,4.5rem)] leading-none" lines={[['Certificates']]} />
         </div>
       <ul className="fan" data-lenis-prevent-touch>
         {certificates.map((cert, i) => (
@@ -34,10 +34,10 @@ export default function Certificates() {
               <div className="cert-logo">
                 {cert.logo
                   ? <img src={cert.logo} alt={`${cert.issuer} logo`} loading="lazy" />
-                  : <span className="font-display text-4xl uppercase">{cert.issuer}</span>}
+                  : <span className="font-display text-2xl uppercase">{cert.issuer}</span>}
               </div>
-              <h3 className="font-display uppercase text-2xl leading-tight mt-5">{cert.title}</h3>
-              <p className="mt-auto pt-4 text-xs font-bold uppercase tracking-widest opacity-60">{cert.issuer} · {cert.date}</p>
+              <h3 className="font-display uppercase text-base md:text-lg leading-tight mt-5">{cert.title}</h3>
+              <p className="mt-auto pt-4 text-xs font-bold uppercase tracking-widest opacity-60">{[cert.issuer, cert.date].filter(Boolean).join(' · ')}</p>
               {cert.link && (
                 <a className="pill self-start mt-4" href={cert.link} target="_blank" rel="noopener noreferrer">Verify ↗</a>
               )}

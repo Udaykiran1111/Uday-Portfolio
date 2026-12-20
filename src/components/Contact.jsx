@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { contact, footer, site } from '../content';
+import { contact, site } from '../content';
 import { chapters } from '../chapters';
 import { scrollToId, useReducedMotion, useReveal } from '../lib/motion';
 import Label from './Label';
@@ -17,7 +17,7 @@ export default function Contact() {
     <Scene id="contact" className="dark-grid" mode="push" lead="#050a1f">
       <div ref={ref} className="w-full max-w-[1400px] mx-auto px-6 md:px-14 pt-20 pb-8">
         <Label>Let&apos;s collaborate</Label>
-        <Title className="mt-6 text-[19vw] lg:text-[min(11rem,19vh)] leading-[0.95]" lines={[['Get in'], ['touch.', 'text-red']]} />
+        <Title className="mt-6 text-[15vw] lg:text-[min(9rem,17vh)] leading-[1]" lines={[['Get in'], ['touch.', 'text-red']]} />
 
         <div className="mt-10 grid gap-12 lg:grid-cols-2">
           <dl className="flex flex-col gap-8">
@@ -48,10 +48,7 @@ export default function Contact() {
 
         <footer className="mt-24 border-t border-white/20 pt-10">
           <div className="grid gap-10 md:grid-cols-[2fr_1fr_1fr]">
-            <p className="font-display uppercase text-6xl leading-none">
-              {site.name}
-              <span className="block mt-3 font-sans text-xs font-bold tracking-widest text-red">{site.title}</span>
-            </p>
+            <p className="font-display uppercase text-[min(9vw,3.25rem)] leading-none">{site.name}</p>
             <ul className="columns-2 text-lg">
               {chapters.map((chapter) => (
                 <li key={chapter.id}>
@@ -67,7 +64,6 @@ export default function Contact() {
           </div>
           <div className="mt-10 flex flex-wrap justify-between gap-3 text-xs uppercase tracking-widest opacity-60">
             <p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
-            <p>{footer.tagline}</p>
           </div>
         </footer>
       </div>

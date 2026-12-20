@@ -25,3 +25,6 @@ dist-ssr
 
 # review screenshots
 _review/
+
+# unpacked project hand-off folder (source images are copied into src/assets/projects)
+public/media/portfolio_projects_v1/

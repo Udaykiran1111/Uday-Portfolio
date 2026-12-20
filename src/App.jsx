@@ -11,6 +11,7 @@ import Journey from './components/Journey';
 import Track from './components/Track';
 import Education from './components/Education';
 import Contact from './components/Contact';
+import { Viewer } from './components/Media';
 import ProjectScreen from './components/ProjectScreen';
 import useProjectRoute from './components/useProjectRoute';
 import { useScrollLock, useScrollMode, useSmoothScroll } from './lib/motion';
@@ -61,6 +62,7 @@ function App() {
           </Track>
         </main>
       </div>
+      <Viewer />
       {project && (
         <ProjectScreen
           key={project.slug}

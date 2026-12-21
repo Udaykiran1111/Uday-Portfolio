@@ -471,3 +471,30 @@ html.lenis, html.lenis body { height: auto; }
     transition-delay: 0s !important;
   }
 }
+
+/* opening greeting ABOVE "UK.": one centered row  [• greeting] FROM.
+   The row is as wide as its content, so it re-centers for every word. Fixed height + fixed
+   position, so "UK." never moves. The trailing letter-spacing is cancelled with a negative
+   margin so the VISIBLE content is what gets centered. */
+.greet-box {
+  position: absolute; left: 0; right: 0; bottom: 50%;
+  margin-bottom: calc(36px + 0.9rem);        /* half of the 72px mark + a small gap */
+  height: 1.75rem; display: flex; flex-direction: row; align-items: baseline; justify-content: center;
+  gap: .6rem; white-space: nowrap; pointer-events: none;
+}
+@media (min-width: 768px) { .greet-box { margin-bottom: calc(65px + 1.2rem); gap: .75rem; height: 2rem; } }
+.greet-box > * { line-height: 1.75rem; }
+@media (min-width: 768px) { .greet-box > * { line-height: 2rem; } }
+.greet-from {
+  font-family: 'Montserrat', sans-serif; font-size: 10px; letter-spacing: .24em; text-transform: uppercase;
+  color: rgba(255,255,255,.45); margin-right: -.24em;
+}
+@media (min-width: 768px) { .greet-from { font-size: 11px; } }
+.greet {
+  font-family: 'Montserrat','Noto Sans Telugu','Noto Sans Kannada','Noto Sans Malayalam','Noto Sans Tamil','Noto Sans Devanagari',sans-serif;
+  font-size: 14px; font-weight: 400; color: rgba(255,255,255,.78);
+  letter-spacing: 0; text-transform: none; white-space: nowrap;
+}
+@media (min-width: 768px) { .greet { font-size: 17px; } }
+.greet::before { content: '\2022\00a0'; opacity: .6; }
+.greet[data-latin='1'] { letter-spacing: .14em; text-transform: uppercase; margin-right: -.14em; }

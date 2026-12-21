@@ -4,11 +4,32 @@ import { gsap, prefersReduced, scrollToId } from '../lib/motion';
 import { HeaderTabs } from './Header';
 import Scene from './Scene';
 
+// The greeting under "UK." on the opening screen. Order matters.
+// latin: true  -> wide letter-spacing + uppercase (never for Indian scripts / CJK)
+const GREETINGS = [
+  { t: 'Hello', lang: 'en', latin: true, hold: 0.6 },
+  { t: 'నమస్కారం', lang: 'te', hold: 0.5 },
+  { t: 'ನಮಸ್ಕಾರ', lang: 'kn' },
+  { t: 'നമസ്കാരം', lang: 'ml' },
+  { t: 'வணக்கம்', lang: 'ta' },
+  { t: 'नमस्ते', lang: 'hi' },
+  { t: 'Hola', lang: 'es', latin: true },
+  { t: 'Bonjour', lang: 'fr', latin: true },
+  { t: 'Ciao', lang: 'it', latin: true },
+  { t: 'Olá', lang: 'pt', latin: true },
+  { t: 'Hallo', lang: 'de', latin: true },
+  { t: 'こんにちは', lang: 'ja' },
+  { t: '你好', lang: 'zh' },
+  { t: 'Hello', lang: 'en', latin: true, hold: 0.25 },
+];
+const FAST = 0.18; // seconds per quick word
+
 const Hero = ({ onOpenChapters, onOpenMenu, skipIntro }) => {
   const mainRef = useRef(null);
   const introRef = useRef(null);
   const edgeRef = useRef(null);
   const logoRef = useRef(null);
+  const greetRef = useRef(null);
   const bgRef = useRef(null);
   const navRef = useRef(null);
   const textWrapperRef = useRef(null);
@@ -21,8 +42,13 @@ const Hero = ({ onOpenChapters, onOpenMenu, skipIntro }) => {
 
     // Reduced motion: no opening, no colour loop.
     if (prefersReduced()) {
-      overlays.forEach((el) => { el.style.display = 'none'; });
-      return undefined;
+      // no fast changing: show "Hello" briefly, then hide the opening
+      const hide = () => overlays.forEach((el) => { el.style.display = 'none'; });
+      if (skipIntro) { hide(); return undefined; }
+      overlays[1].style.display = 'none';
+      showWord(greetRef.current, GREETINGS[0]);
+      const id = setTimeout(hide, 900);
+      return () => clearTimeout(id);
     }
 
     let cleanup = () => {};
@@ -42,17 +68,31 @@ const Hero = ({ onOpenChapters, onOpenMenu, skipIntro }) => {
         gsap.set(portraitRef.current, { yPercent: 10, scale: 1.04 });
         gsap.set(navRef.current, { opacity: 0 });
 
-        gsap.timeline()
-          .from(logoRef.current.children, { yPercent: 110, duration: 0.45, ease: 'power3.out', stagger: 0.06 }, 0)
-          .to(logoRef.current, { x: -60, opacity: 0, duration: 0.35, ease: 'power2.in' }, 0.65)
-          .to(introRef.current, { clipPath: edge(-18), duration: 0.75, ease: 'power3.inOut' }, 0.75)
-          .to(edgeRef.current, { clipPath: edge(-15.5), duration: 0.75, ease: 'power3.inOut' }, 0.75)
-          .to(bgRef.current, { scale: 1, borderRadius: 0, duration: 1, ease: 'power3.inOut' }, 1.2)
-          .to(portraitRef.current, { yPercent: 0, scale: 1, duration: 1, ease: 'power3.out' }, 1.25)
-          .to(nameRef.current, { clipPath: 'inset(0% 0% 0% 0%)', y: 0, duration: 0.85, ease: 'power3.inOut' }, 1.45)
-          .to(navRef.current, { opacity: 1, duration: 0.4 }, 1.9)
-          .set(overlays, { display: 'none' }, 1.7)
-          .set(nameRef.current, { clearProps: 'clipPath' }, 2.35);
+        // the greeting: one hard swap per word, then the original exit starts
+        const greet = greetRef.current;
+        GREETINGS.forEach((g) => { if (!g.latin) document.fonts?.load?.('16px "Montserrat", sans-serif', g.t); });
+        ['Telugu', 'Kannada', 'Malayalam', 'Tamil', 'Devanagari'].forEach((f, i) => {
+          document.fonts?.load?.(`400 16px "Noto Sans ${f}"`, GREETINGS[[1, 2, 3, 4, 5][i]].t);
+        });
+        showWord(greet, GREETINGS[0]);
+        const tl = gsap.timeline();
+        let t = 0.35; // let "UK." appear first
+        GREETINGS.forEach((g, i) => {
+          if (i > 0) tl.call(showWord, [greet, g], t);
+          t += g.hold ?? FAST;
+        });
+        const X = t; // greeting finished: the original exit, moved to this time
+        tl.from(logoRef.current.children, { yPercent: 110, duration: 0.45, ease: 'power3.out', stagger: 0.06 }, 0)
+          .from(greet.parentElement, { opacity: 0, duration: 0.2 }, 0.2)
+          .to([logoRef.current, greet.parentElement], { x: -60, opacity: 0, duration: 0.35, ease: 'power2.in' }, X - 0.1)
+          .to(introRef.current, { clipPath: edge(-18), duration: 0.75, ease: 'power3.inOut' }, X)
+          .to(edgeRef.current, { clipPath: edge(-15.5), duration: 0.75, ease: 'power3.inOut' }, X)
+          .to(bgRef.current, { scale: 1, borderRadius: 0, duration: 1, ease: 'power3.inOut' }, X + 0.45)
+          .to(portraitRef.current, { yPercent: 0, scale: 1, duration: 1, ease: 'power3.out' }, X + 0.5)
+          .to(nameRef.current, { clipPath: 'inset(0% 0% 0% 0%)', y: 0, duration: 0.85, ease: 'power3.inOut' }, X + 0.7)
+          .to(navRef.current, { opacity: 1, duration: 0.4 }, X + 1.15)
+          .set(overlays, { display: 'none' }, X + 0.95)
+          .set(nameRef.current, { clearProps: 'clipPath' }, X + 1.6);
       }
 
       // --- 2. THE LETTER COLOUR WAVE: left to right, endless ---
@@ -94,8 +134,10 @@ const Hero = ({ onOpenChapters, onOpenMenu, skipIntro }) => {
         <div ref={introRef} className="fixed inset-0 z-[201] flex items-center justify-center bg-[#050a1f] pointer-events-none">
           <div ref={logoRef} className="flex overflow-hidden font-heading text-7xl md:text-[130px] leading-none text-white tracking-widest">
             {[...site.initials].map((letter) => <span key={letter} className="inline-block">{letter}</span>)}
-            <span className="inline-block text-[#E32219]">.</span>
+            <span className="inline-block -mr-[0.1em] text-[#E32219]">.</span>
           </div>
+          {/* greeting: fixed-height box, absolutely placed so "UK." never moves */}
+          <div className="greet-box"><span ref={greetRef} className="greet" /><span className="greet-from">from</span></div>
         </div>
 
         {/* --- MAIN HERO SECTION --- */}
@@ -135,5 +177,13 @@ const Hero = ({ onOpenChapters, onOpenMenu, skipIntro }) => {
     </Scene>
   );
 };
+
+// hard swap: set the text, the language and the script-safe styling
+function showWord(el, g) {
+  if (!el) return;
+  el.textContent = g.t;
+  el.lang = g.lang;
+  el.dataset.latin = g.latin ? '1' : '0';
+}
 
 export default Hero;

@@ -1,0 +1,22 @@
+Removed from the site. To add it back: paste this into src/content.js as `export const milestones = [...]`,
+restore src/components/Milestones.jsx from git history, add { id: 'milestones', name: 'Milestones' } to src/chapters.js,
+and render <Milestones /> inside src/components/Journey.jsx.
+
+export const milestones = [
+  {
+    date: 'Nov 2025',
+    title: 'Global Data Visualization Challenge',
+    text: 'Completed Microsoft Fabric Data Days, successfully engineering and visualizing complex data models in a highly competitive global environment.',
+  },
+  {
+    date: 'Nov 2025',
+    title: 'Google Agentic AI Program',
+    text: "Finished Google's rigorous 5-Day Agentic AI Program, gaining specialized, hands-on experience in building and deploying autonomous AI agents.",
+  },
+  {
+    date: 'Jun 2026',
+    title: 'Amazon ML Summer School 2026',
+    text: 'Shortlisted for the Selection Test after the Statement of Purpose round (online test, 28 June 2026: ML, probability, statistics and linear algebra questions plus two coding problems).',
+  },
+];
+

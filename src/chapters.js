@@ -5,7 +5,6 @@ export const chapters = [
   { id: 'projects', name: 'Projects', big: true },
   { id: 'certificates', name: 'Certificates', big: true },
   { id: 'training', name: 'Training' },
-  { id: 'milestones', name: 'Milestones' },
   { id: 'education', name: 'Education' },
   { id: 'contact', name: 'Contact', big: true },
 ];

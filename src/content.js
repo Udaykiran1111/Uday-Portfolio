@@ -8,6 +8,7 @@ export const site = {
   name: 'Uday Kiran',
   initials: 'UK',
   title: 'AI & ML Engineer',
+  // The one place for the resume link (the PDF lives in public/resume).
   resume: { href: '/resume/Uday Kiran Resume.pdf', label: 'Resume / CV' },
 };
 
@@ -37,19 +38,9 @@ export const bigLine = {
 };
 
 export const skills = [
-  { label: 'Languages', items: ['Python', 'SQL', 'JavaScript'] },
-  { label: 'Machine Learning', items: ['scikit-learn', 'XGBoost', 'TensorFlow', 'PyTorch', 'NumPy', 'pandas', 'SciPy', 'SHAP', 'Matplotlib', 'Seaborn'] },
-  { label: 'Vision and Quantum', items: ['OpenCV', 'YOLO', 'ByteTrack', 'MoGe-2', 'Qiskit', 'IBM Quantum'] },
-  { label: 'Web and Data', items: ['React', 'Vite', 'Tailwind', 'three.js', 'FastAPI', 'PostgreSQL + PostGIS', 'MySQL', 'Power BI', 'Gemini and Groq APIs'] },
-  { label: 'Tools and Platforms', items: ['Git', 'GitHub', 'GitHub Actions', 'Docker', 'Linux', 'Jupyter', 'Google Colab', 'Cisco Packet Tracer', 'Claude Code'] },
-  {
-    label: 'Engineering',
-    items: ['pytest', 'Vitest', 'Playwright', 'SHA-256 checked results', 'time-ordered testing', 'bootstrap confidence intervals', 'security audits'],
-    quote: {
-      text: 'The first principle is that you must not fool yourself, and you are the easiest person to fool.',
-      author: 'Richard Feynman',
-    },
-  },
+  { label: 'Languages', items: ['Python', 'SQL', 'C++'] },
+  { label: 'AI and ML', items: ['scikit-learn', 'PyTorch', 'TensorFlow', 'OpenCV and YOLO', 'Qiskit'] },
+  { label: 'Platforms', items: ['GitHub and Git', 'GitHub Actions', 'Docker', 'PostgreSQL', 'Linux', 'Claude Code'] },
 ];
 
 // Each project is one chapter on the main page and one screen at /projects/<id>.
@@ -265,24 +256,6 @@ export const training = {
     'Delivered concise analytical summaries, translating results into decision-oriented insights.',
   ],
 };
-
-export const milestones = [
-  {
-    date: 'Nov 2025',
-    title: 'Global Data Visualization Challenge',
-    text: 'Completed Microsoft Fabric Data Days, successfully engineering and visualizing complex data models in a highly competitive global environment.',
-  },
-  {
-    date: 'Nov 2025',
-    title: 'Google Agentic AI Program',
-    text: "Finished Google's rigorous 5-Day Agentic AI Program, gaining specialized, hands-on experience in building and deploying autonomous AI agents.",
-  },
-  {
-    date: 'Jun 2026',
-    title: 'Amazon ML Summer School 2026',
-    text: 'Shortlisted for the Selection Test after the Statement of Purpose round (online test, 28 June 2026: ML, probability, statistics and linear algebra questions plus two coding problems).',
-  },
-];
 
 export const education = [
   {

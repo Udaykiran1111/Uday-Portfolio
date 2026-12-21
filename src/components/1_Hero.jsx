@@ -15,7 +15,6 @@ const Hero = ({ onOpenChapters, onOpenMenu, skipIntro }) => {
   const nameRef = useRef(null);
   const portraitRef = useRef(null);
   const baseTextRef = useRef(null);
-  const highlightLayerRef = useRef(null);
 
   useEffect(() => {
     const overlays = [introRef.current, edgeRef.current];
@@ -23,10 +22,10 @@ const Hero = ({ onOpenChapters, onOpenMenu, skipIntro }) => {
     // Reduced motion: no opening, no colour loop.
     if (prefersReduced()) {
       overlays.forEach((el) => { el.style.display = 'none'; });
-      baseTextRef.current.style.color = '#E32219';
       return undefined;
     }
 
+    let cleanup = () => {};
     let ctx = gsap.context(() => {
 
       // --- 1. THE OPENING: logo, slanted wipe, the screen grows to full size ---
@@ -56,51 +55,25 @@ const Hero = ({ onOpenChapters, onOpenMenu, skipIntro }) => {
           .set(nameRef.current, { clearProps: 'clipPath' }, 2.35);
       }
 
-      // --- 2. THE INFINITE COLOR SWEEP LOOP ---
-      // waits for the opening to finish
-      const loopTl = gsap.timeline({ repeat: -1, delay: skipIntro ? 0 : 2.6 }); 
-      
-      const base = baseTextRef.current;
-      const overlay = highlightLayerRef.current;
-
-      const schemes = [
-        { bg: 'transparent', text: '#E32219' }, // 0: Start (Red Text, Transparent BG)
-        { bg: '#2563EB', text: '#ffffff' },     // 1: Racing Blue
-        { bg: '#F97316', text: '#ffffff' },     // 2: McLaren Orange
-        { bg: '#111111', text: '#ffffff' },     // 3: Carbon Black
-        { bg: '#16A34A', text: '#ffffff' },     // 4: Aston Green
-        { bg: '#1be8da', text: '#ffffff' },
-        { bg: '#ffffff', text: '#E32219' },     // 5: Ferrari Red (Solid BG)
-      ];
-
-      gsap.set(base, { backgroundColor: schemes[0].bg, color: schemes[0].text });
-      gsap.set(overlay, { clipPath: "inset(0% 100% 0% 0%)" }); 
-
-      schemes.forEach((_, index) => {
-        const nextScheme = schemes[(index + 1) % schemes.length];
-        
-        loopTl.to({}, { duration: 2 });
-        loopTl.set(overlay, {
-          backgroundColor: nextScheme.bg,
-          color: nextScheme.text,
-          clipPath: "inset(0% 100% 0% 0%)" 
-        });
-        
-        loopTl.to(overlay, {
-          clipPath: "inset(0% 0% 0% 0%)",
-          duration: 1.5,
-          ease: "power3.inOut" 
-        });
-        
-        loopTl.set(base, {
-          backgroundColor: nextScheme.bg,
-          color: nextScheme.text
-        });
+      // --- 2. THE LETTER COLOUR WAVE: left to right, endless ---
+      // Timing and easing of the original wipe (1.5 s power3.inOut, then a hold),
+      // spread over the letters: 0.12 s apart, 0.45 s each.
+      const letters = baseTextRef.current.querySelectorAll('.hero-letter');
+      const colours = ['#e0241b', '#0b0b0c', '#ff6a00', '#2563eb', '#e0241b'];
+      gsap.set(letters, { color: colours[0] });
+      const loop = gsap.timeline({ repeat: -1 });
+      colours.slice(1).forEach((colour) => {
+        loop.to(letters, { color: colour, duration: 0.45, ease: 'power3.inOut', stagger: 0.12 });
+        loop.to({}, { duration: 1.2 });
       });
+      // no wasted work while the tab is hidden
+      const onVisibility = () => loop.paused(document.hidden);
+      document.addEventListener('visibilitychange', onVisibility);
+      cleanup = () => document.removeEventListener('visibilitychange', onVisibility);
 
     }, mainRef);
 
-    return () => ctx.revert();
+    return () => { cleanup(); ctx.revert(); };
     // the opening plays once, on first load
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -130,19 +103,20 @@ const Hero = ({ onOpenChapters, onOpenMenu, skipIntro }) => {
 
           {/* Same header as every other section */}
           <div ref={navRef} className="absolute inset-x-0 top-0 z-50 flex justify-between">
-            <HeaderTabs onTop={() => scrollToId('top')} setPanel={(panel) => (panel === 'menu' ? onOpenMenu() : onOpenChapters())} />
+            <HeaderTabs resume onTop={() => scrollToId('top')} setPanel={(panel) => (panel === 'menu' ? onOpenMenu() : onOpenChapters())} />
           </div>
 
           {/* The Giant Text Layers */}
           <div ref={textWrapperRef} className="absolute z-10 w-full h-full flex justify-center items-center pointer-events-none">
           <div ref={nameRef} className="relative flex justify-center items-center">
             {/* THE FIX: Increased text size up to 23vw / 20vw to make the layout a little bit bigger, exactly as requested */}
-            <h1 ref={baseTextRef} className="hero-name">
-              UDAY<br className="md:hidden" /> KIRAN
-            </h1>
-            {/* Highlight Sweeping Layer */}
-            <h1 ref={highlightLayerRef} className="hero-name absolute left-0 top-0 w-full h-full" style={{ clipPath: 'inset(0% 100% 0% 0%)' }} aria-hidden="true">
-              UDAY<br className="md:hidden" /> KIRAN
+            <h1 ref={baseTextRef} className="hero-name" aria-label={site.name.toUpperCase()}>
+              {['UDAY', 'KIRAN'].map((word, w) => (
+                <span key={word} aria-hidden="true" className="hero-word">
+                  {w > 0 && <><br className="md:hidden" />{' '}</>}
+                  {[...word].map((letter, i) => <span key={i} className="hero-letter">{letter}</span>)}
+                </span>
+              ))}
             </h1>
           </div>
           </div>
@@ -154,12 +128,6 @@ const Hero = ({ onOpenChapters, onOpenMenu, skipIntro }) => {
               alt={site.name}
               className="h-full w-auto object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)] grayscale contrast-125"
             />
-          </div>
-
-          {/* Scroll Down Indicator */}
-          <div className="absolute bottom-6 z-30 flex flex-col items-center drop-shadow-md">
-            <span className="text-xs font-body tracking-[0.2em] text-[#111111] md:text-white mb-3 uppercase font-bold">Scroll to Explore</span>
-            <div className="w-px h-16 bg-[#E32219] animate-bounce"></div>
           </div>
 
         </section>

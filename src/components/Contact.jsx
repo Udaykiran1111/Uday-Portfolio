@@ -32,7 +32,7 @@ export default function Contact() {
             <div data-reveal className="flex flex-wrap gap-4">
               <a className="pill" href={contact.linkedin} {...external}>LinkedIn ↗</a>
               <a className="pill" href={contact.github} {...external}>GitHub ↗</a>
-              <a className="pill" href={site.resume.href} download>{site.resume.label}</a>
+              <a className="pill" href={site.resume.href} target="_blank" rel="noopener noreferrer">{site.resume.label}</a>
             </div>
           </dl>
 

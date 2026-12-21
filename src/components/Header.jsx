@@ -14,14 +14,17 @@ export function MenuIcon() {
 
 // The two notched tabs: logo on the left, chapters and menu on the right.
 // One header for every section, including the opening screen.
-export function HeaderTabs({ onTop, setPanel }) {
+export function HeaderTabs({ onTop, setPanel, resume = false }) {
   return (
     <>
       <button type="button" className="tab tab-left" onClick={onTop} aria-label="Back to top">
         <span className="font-display text-3xl leading-none">{site.initials}<span className="text-red">.</span></span>
       </button>
       <div className="tab tab-right">
-        <button type="button" className="text-xs font-bold uppercase tracking-widest" onClick={() => setPanel('chapters')}>
+        {resume && (
+          <a className="pill pill-sm pill-black" href={site.resume.href} target="_blank" rel="noopener noreferrer">Resume</a>
+        )}
+        <button type="button" className="text-xs font-bold uppercase tracking-widest whitespace-nowrap" onClick={() => setPanel('chapters')}>
           Chapters ▾
         </button>
         <button type="button" onClick={() => setPanel('menu')} aria-label="Open menu">
@@ -103,7 +106,7 @@ export default function Header({ panel, setPanel }) {
           </div>
         </div>
         <div className="fullmenu-cards">
-          <a className="menu-card" href={site.resume.href} download>
+          <a className="menu-card" href={site.resume.href} target="_blank" rel="noopener noreferrer">
             <span>Download</span>
             <strong>{site.resume.label}</strong>
           </a>
